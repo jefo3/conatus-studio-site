@@ -9,13 +9,26 @@
       content="Sala da Raiva é um jogo gratuito de navegador da Conatus Studio: soque alvos, ganhe pontos e compre luvas, armas e treino. Sem instalar, no computador e no celular."
     />
     <link rel="canonical" href="https://conatus-studio.com.br/sala-da-raiva" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap"
+    />
     <link rel="stylesheet" href="style.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script src="menu.js" defer></script>
   </head>
   <body>
     <header class="top">
       <div class="wrap">
-        <a class="brand" href="./">Conatus Studio</a>
-        <nav aria-label="Páginas do site">
+        <a class="brand" href="./"><span class="mark" aria-hidden="true">C</span>Conatus Studio</a>
+        <button class="menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <nav id="site-nav" aria-label="Páginas do site">
           <ul>
             <li><a href="./">Início</a></li>
             <li><a href="sala-da-raiva" aria-current="page">Sala da Raiva</a></li>
@@ -111,8 +124,9 @@
     </main>
     <footer>
       <div class="wrap">
+        <p>© 2026 Conatus Studio</p>
         <p>
-          © 2026 Conatus Studio · <a href="privacidade">Política de privacidade</a> ·
+          <a href="privacidade">Política de privacidade</a> ·
           <a href="mailto:contato@conatus-studio.com.br">contato@conatus-studio.com.br</a>
         </p>
       </div>

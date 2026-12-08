@@ -1,12 +1,18 @@
 :root {
   color-scheme: dark;
   --app: #0b0b10;
+  --card: #14141b;
   --ink: #f5f5f7;
   --soft: #c9c9d2;
   --faint: #8a8a96;
   --accent: #ffc25c;
+  --accent-hover: #ffd48a;
+  --accent-press: #f0ad3c;
+  --on-accent: #1a1206;
   --line: rgb(255 255 255 / 0.08);
   --surface: rgb(255 255 255 / 0.04);
+  --display: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
 }
 * {
   box-sizing: border-box;
@@ -22,60 +28,98 @@ a {
   color: var(--accent);
   text-underline-offset: 3px;
 }
+img {
+  max-width: 100%;
+}
 .wrap {
   max-width: 780px;
   margin: 0 auto;
   padding: 0 20px;
 }
+
+/* Header: brand and every nav link share one row and one height. */
 header.top {
   border-bottom: 1px solid var(--line);
 }
 header.top .wrap {
+  max-width: 1080px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 20px;
-  padding-top: 16px;
-  padding-bottom: 16px;
+  gap: 20px;
+  min-height: 68px;
 }
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: var(--ink);
+  font-family: var(--display);
+  font-size: 18px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  line-height: 1;
   text-decoration: none;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 15px;
+  font-weight: 800;
 }
 nav ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
+  align-items: center;
+  gap: 4px;
+}
+nav li {
+  margin: 0;
 }
 nav a {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
   color: var(--faint);
-  text-decoration: none;
   font-size: 14px;
   font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition: color 0.15s, background 0.15s;
 }
-nav a:hover,
-nav a[aria-current='page'] {
+nav a:hover {
   color: var(--ink);
 }
+nav a[aria-current='page'] {
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.07);
+}
+.menu {
+  display: none;
+}
+
 main.wrap {
   padding-top: 40px;
   padding-bottom: 56px;
 }
 h1 {
   color: var(--ink);
+  font-family: var(--display);
   font-size: clamp(1.9rem, 6vw, 2.5rem);
   line-height: 1.15;
   margin: 0 0 14px;
 }
 h2 {
   color: var(--ink);
+  font-family: var(--display);
   font-size: 1.3rem;
   margin: 44px 0 10px;
 }
@@ -90,42 +134,297 @@ strong {
 .lead {
   font-size: 1.1rem;
 }
-.games {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
-  margin-top: 16px;
-}
-.card {
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--surface);
-  padding: 20px;
-}
-.card h3 {
-  margin-top: 0;
-}
-.card p {
-  margin: 0 0 12px;
-}
 .cta {
   display: inline-block;
   background: var(--accent);
-  color: var(--app);
+  color: var(--on-accent);
   font-weight: 700;
   border-radius: 999px;
   padding: 9px 20px;
   text-decoration: none;
+  transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.cta:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgb(255 194 92 / 0.28);
 }
 li + li {
   margin-top: 6px;
 }
+nav li + li {
+  margin-top: 0;
+}
+
+/* Home */
+main.home {
+  max-width: 1080px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.hero {
+  padding: 72px 0 40px;
+}
+.hero h1 {
+  font-size: clamp(2.1rem, 6vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  max-width: 640px;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+.hero p {
+  margin: 0;
+  font-size: 1.125rem;
+  max-width: 620px;
+}
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  padding: 16px 0 72px;
+}
+.game {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.game:hover {
+  transform: translateY(-3px);
+  border-color: rgb(255 255 255 / 0.18);
+}
+.cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.tag svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+}
+.game-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px 0;
+}
+.game-info .icon {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+}
+.game-info h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+}
+.game-info p {
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--faint);
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 16px;
+}
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgb(255 194 92 / 0.28);
+}
+.btn:active {
+  background: var(--accent-press);
+  transform: none;
+  box-shadow: none;
+}
+.more {
+  align-self: center;
+  margin-top: 10px;
+  color: var(--faint);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.more:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.studio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 40px 0;
+  border-top: 1px solid var(--line);
+}
+.studio p {
+  margin: 0;
+}
+.studio a {
+  font-weight: 600;
+  text-decoration: none;
+}
+.studio a:hover {
+  text-decoration: underline;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 footer {
   border-top: 1px solid var(--line);
   padding: 22px 0 44px;
   color: var(--faint);
   font-size: 0.9rem;
 }
+footer .wrap {
+  max-width: 1080px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+}
 footer p {
   margin: 0;
+}
+footer a {
+  color: var(--faint);
+}
+footer a:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  header.top .wrap {
+    position: relative;
+    min-height: 60px;
+  }
+  .menu {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .menu svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    padding: 8px 20px 16px;
+    background: var(--app);
+    border-bottom: 1px solid var(--line);
+  }
+  header.open nav {
+    display: block;
+  }
+  nav ul {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  nav a {
+    height: 44px;
+    font-size: 16px;
+  }
+  .hero {
+    padding: 40px 0 24px;
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+  .game-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-bottom: 48px;
+  }
+  .studio {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 0;
+  }
+}
+
+/* Without JavaScript the menu button does nothing, so keep the links visible. */
+@media (max-width: 720px) {
+  html:not(.js) .menu {
+    display: none;
+  }
+  html:not(.js) nav {
+    display: block;
+    position: static;
+    padding: 0 0 12px;
+    border: 0;
+  }
+  html:not(.js) header.top .wrap {
+    flex-wrap: wrap;
+  }
+  html:not(.js) nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
 }
