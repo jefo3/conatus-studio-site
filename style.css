@@ -60,16 +60,10 @@ header.top .wrap {
   line-height: 1;
   text-decoration: none;
 }
-.mark {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 15px;
-  font-weight: 800;
+.brand img {
+  display: block;
+  height: 44px;
+  width: auto;
 }
 nav ul {
   list-style: none;
