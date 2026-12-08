@@ -9,13 +9,30 @@
       content="Como o site da Conatus Studio e os seus jogos tratam dados pessoais: o que fica no seu aparelho, os anúncios do Google e os seus direitos pela LGPD."
     />
     <link rel="canonical" href="https://conatus-studio.com.br/privacidade" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta property="og:image" content="https://conatus-studio.com.br/assets/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap"
+    />
     <link rel="stylesheet" href="style.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script src="menu.js" defer></script>
   </head>
   <body>
     <header class="top">
       <div class="wrap">
-        <a class="brand" href="./">Conatus Studio</a>
-        <nav aria-label="Páginas do site">
+        <a class="brand" href="./"><img src="assets/marca/conatus-studio-horizontal-escuro.svg" width="220" height="44" alt="Conatus Studio" /></a>
+        <button class="menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <nav id="site-nav" aria-label="Páginas do site">
           <ul>
             <li><a href="./">Início</a></li>
             <li><a href="sala-da-raiva">Sala da Raiva</a></li>
@@ -96,8 +113,9 @@
     </main>
     <footer>
       <div class="wrap">
+        <p>© 2026 Conatus Studio</p>
         <p>
-          © 2026 Conatus Studio · <a href="privacidade">Política de privacidade</a> ·
+          <a href="privacidade">Política de privacidade</a> ·
           <a href="mailto:contato@conatus-studio.com.br">contato@conatus-studio.com.br</a>
         </p>
       </div>

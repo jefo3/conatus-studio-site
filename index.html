@@ -9,13 +9,30 @@
       content="A Conatus Studio é um estúdio independente que faz jogos curtos e gratuitos para navegador e celular, como a Sala da Raiva (Rage Room) e o Capibara Cutie."
     />
     <link rel="canonical" href="https://conatus-studio.com.br/" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta property="og:image" content="https://conatus-studio.com.br/assets/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap"
+    />
     <link rel="stylesheet" href="style.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script src="menu.js" defer></script>
   </head>
   <body>
     <header class="top">
       <div class="wrap">
-        <a class="brand" href="./">Conatus Studio</a>
-        <nav aria-label="Páginas do site">
+        <a class="brand" href="./"><img src="assets/marca/conatus-studio-horizontal-escuro.svg" width="220" height="44" alt="Conatus Studio" /></a>
+        <button class="menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <nav id="site-nav" aria-label="Páginas do site">
           <ul>
             <li><a href="./" aria-current="page">Início</a></li>
             <li><a href="sala-da-raiva">Sala da Raiva</a></li>
@@ -25,81 +42,78 @@
         </nav>
       </div>
     </header>
-    <main class="wrap">
-      <h1>Conatus Studio</h1>
-      <p class="lead">
-        Somos um estúdio independente de jogos. Fazemos jogos curtos, gratuitos e fáceis de
-        começar, para jogar no navegador ou no celular em poucos minutos, sem cadastro.
-      </p>
+    <main class="wrap home">
+      <section class="hero">
+        <h1>Jogos pequenos, <em>feitos com carinho.</em></h1>
+        <p>Estúdio independente brasileiro. Jogue no navegador ou no celular.</p>
+      </section>
 
-      <h2>Nossos jogos</h2>
-      <div class="games">
-        <section class="card">
-          <h3>Sala da Raiva (Rage Room)</h3>
-          <p>
-            Um jogo de navegador para descarregar a raiva: soque o alvo, ganhe pontos e troque por
-            luvas, armas e treino. Sete alvos, do saco de pancada ao meteorito. Funciona no
-            computador e no celular, em português e inglês.
-          </p>
-          <p><a class="cta" href="https://rageroom.conatus-studio.com.br/">Jogar agora</a></p>
-          <p><a href="sala-da-raiva">Saiba mais sobre a Sala da Raiva</a></p>
-        </section>
-        <section class="card">
-          <h3>Capibara Cutie</h3>
-          <p>
-            Um runner casual para Android: guie a capivara pelos trilhos, desvie dos obstáculos e
-            colecione tangerinas para liberar novos corredores e mapas.
-          </p>
-          <p>
-            <a
-              class="cta"
-              href="https://play.google.com/store/apps/details?id=com.conatus.capibaracutie"
-              >Baixar no Google Play</a
+      <section class="game-grid" aria-label="Nossos jogos">
+        <article class="game">
+          <a class="cover" href="sala-da-raiva" aria-label="Saiba mais sobre a Sala da Raiva">
+            <img
+              src="assets/sala-da-raiva.jpg"
+              width="860"
+              height="538"
+              alt="Sala da Raiva: robô de treino levando um golpe com luva de fogo, combo x40 e fúria ativa"
+            />
+            <span class="tag">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
+              Navegador
+            </span>
+          </a>
+          <div class="game-info">
+            <img class="icon" src="assets/sala-da-raiva-icone.svg" width="52" height="52" alt="" />
+            <div>
+              <h2>Sala da Raiva</h2>
+              <p>Soque, descarregue e fique mais forte.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://rageroom.conatus-studio.com.br/">Jogar agora</a>
+            <a class="more" href="sala-da-raiva">Saiba mais sobre o jogo</a>
+          </div>
+        </article>
+
+        <article class="game">
+          <a class="cover" href="capibara-cutie" aria-label="Saiba mais sobre o Capibara Cutie">
+            <img
+              src="assets/capibara-cutie.jpg"
+              width="960"
+              height="600"
+              loading="lazy"
+              alt="Capibara Cutie: a capivara correndo por uma trilha cheia de tangerinas"
+            />
+            <span class="tag">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" /><path d="M11 18h2" /></svg>
+              Android
+            </span>
+          </a>
+          <div class="game-info">
+            <img class="icon" src="assets/capibara-cutie-icone.jpg" width="52" height="52" alt="" />
+            <div>
+              <h2>Capibara Cutie</h2>
+              <p>Corra, pule e colete tangerinas.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.conatus.capibaracutie"
+              >Baixar na Play Store</a
             >
-          </p>
-          <p><a href="capibara-cutie">Saiba mais sobre o Capibara Cutie</a></p>
-        </section>
-      </div>
+            <a class="more" href="capibara-cutie">Saiba mais sobre o jogo</a>
+          </div>
+        </article>
+      </section>
 
-      <h2>Como pensamos os jogos</h2>
-      <p>
-        O nome do estúdio vem de <em>conatus</em>, a palavra latina que o filósofo Baruch Espinosa
-        usou para o esforço de cada coisa em continuar existindo e ficar mais forte. É a ideia que
-        guia o que fazemos: partidas rápidas, progresso que se sente a cada minuto e vontade de
-        voltar amanhã para ir um pouco mais longe.
-      </p>
-      <ul>
-        <li>
-          <strong>Gratuitos.</strong> Os jogos não cobram nada para jogar. Eles se pagam com
-          anúncios, e preferimos os anúncios que o jogador escolhe ver em troca de uma recompensa.
-        </li>
-        <li>
-          <strong>Sem cadastro.</strong> Não pedimos conta nem e-mail. O progresso fica salvo no
-          próprio aparelho do jogador.
-        </li>
-        <li>
-          <strong>Leves.</strong> Abrem rápido, mesmo em conexões lentas e em celulares mais
-          simples.
-        </li>
-        <li>
-          <strong>Para todo mundo.</strong> Controles simples, explicados na primeira partida, e
-          textos em português, com inglês nos jogos de navegador.
-        </li>
-      </ul>
-
-      <h2>Fale com a gente</h2>
-      <p>
-        Dúvidas, sugestões, problemas num jogo ou propostas de parceria:
-        <a href="mailto:contato@conatus-studio.com.br">contato@conatus-studio.com.br</a>. Respondemos
-        assim que possível.
-      </p>
+      <section class="studio">
+        <p><strong>Conatus Studio</strong> faz jogos curtos, leves e sem pegadinha.</p>
+        <a href="mailto:contato@conatus-studio.com.br">contato@conatus-studio.com.br</a>
+      </section>
     </main>
     <footer>
       <div class="wrap">
-        <p>
-          © 2026 Conatus Studio · <a href="privacidade">Política de privacidade</a> ·
-          <a href="mailto:contato@conatus-studio.com.br">contato@conatus-studio.com.br</a>
-        </p>
+        <p>© 2026 Conatus Studio</p>
+        <p><a href="privacidade">Política de privacidade</a></p>
       </div>
     </footer>
   </body>
