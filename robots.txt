@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://conatus-studio.com.br/sitemap.xml
