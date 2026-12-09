@@ -279,6 +279,16 @@ main.home {
   transform: none;
   box-shadow: none;
 }
+.also {
+  margin: 10px 0 0;
+  text-align: center;
+  color: var(--faint);
+  font-size: 13px;
+}
+.also a {
+  color: var(--ink);
+  font-weight: 600;
+}
 .more {
   align-self: center;
   margin-top: 10px;
