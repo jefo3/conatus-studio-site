@@ -279,6 +279,119 @@ main.home {
   transform: none;
   box-shadow: none;
 }
+/* "Where to play" dialog, opened by any [data-play] button (play.js). */
+.play-dialog {
+  width: min(440px, calc(100% - 32px));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--soft);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 0.6);
+}
+.play-dialog::backdrop {
+  background: rgb(5 5 8 / 0.72);
+  backdrop-filter: blur(4px);
+}
+.play-dialog[open] {
+  animation: play-in 0.18s ease-out;
+}
+@keyframes play-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+.play-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px 22px 4px;
+}
+.play-head h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.play-head p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--faint);
+}
+.play-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--soft);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.play-close:hover {
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.08);
+}
+.play-options {
+  list-style: none;
+  margin: 0;
+  padding: 14px 16px 18px;
+}
+.play-options li + li {
+  margin-top: 8px;
+}
+.play-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--soft);
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+.play-option:hover {
+  border-color: rgb(255 194 92 / 0.5);
+  background: rgb(255 194 92 / 0.06);
+  transform: translateY(-1px);
+}
+.play-option.main {
+  border-color: rgb(255 194 92 / 0.45);
+}
+.play-option strong {
+  display: block;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.3;
+}
+.play-option div span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--faint);
+}
+.play-option .go {
+  margin-left: auto;
+  flex: none;
+  color: var(--accent);
+  font-size: 18px;
+}
+.play-logo {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
 .more {
   align-self: center;
   margin-top: 10px;
