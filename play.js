@@ -2,23 +2,23 @@
 // button is a plain link to the game's own site.
 const PLACES = [
   {
-    href: 'https://rageroom.conatus-studio.com.br/',
-    name: 'Site oficial',
-    note: 'Em português, direto no navegador. O progresso fica no seu aparelho.',
-    badge: '<img src="assets/sala-da-raiva-icone.svg" width="42" height="42" alt="" />',
+    href: 'https://playgama.com/game/nv6a6jw6w5kpnf',
+    name: 'Playgama',
+    note: 'Como Rage Room, no portal Playgama. Salva no próprio portal.',
+    logo: 'assets/portais/playgama.svg',
     main: true,
   },
   {
     href: 'https://www.crazygames.com/br/game/rage-room-krl',
     name: 'CrazyGames',
     note: 'Como Rage Room, no portal de jogos. Salva na sua conta CrazyGames.',
-    badge: '<span class="play-badge" style="background:#6842ff;color:#fff">CG</span>',
+    logo: 'assets/portais/crazygames.png',
   },
   {
-    href: 'https://playgama.com/game/nv6a6jw6w5kpnf',
-    name: 'Playgama',
-    note: 'Como Rage Room, no portal Playgama. Salva no próprio portal.',
-    badge: '<span class="play-badge" style="background:#9747ff;color:#fff">PG</span>',
+    href: 'https://rageroom.conatus-studio.com.br/',
+    name: 'Site',
+    note: 'Em português, direto no navegador. O progresso fica no seu aparelho.',
+    logo: 'assets/sala-da-raiva-icone.svg',
   },
 ];
 
@@ -40,7 +40,7 @@ if (triggers.length && typeof HTMLDialogElement === 'function') {
         (p) => `
         <li>
           <a class="play-option${p.main ? ' main' : ''}" href="${p.href}">
-            ${p.badge}
+            <img class="play-logo" src="${p.logo}" width="42" height="42" alt="" />
             <div><strong>${p.name}</strong><span>${p.note}</span></div>
             <b class="go" aria-hidden="true">&rarr;</b>
           </a>

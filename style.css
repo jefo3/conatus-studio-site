@@ -386,16 +386,11 @@ main.home {
   color: var(--accent);
   font-size: 18px;
 }
-.play-badge {
+.play-logo {
   flex: none;
-  display: grid;
-  place-items: center;
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 15px;
 }
 .more {
   align-self: center;
